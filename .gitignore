@@ -1,0 +1,25 @@
+# Dados pessoais, chave de assinatura e executável
+.env
+favoritos.json
+dados_iniciais.json
+*.keystore
+*.exe
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+build/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# Dados gerados ao usar o app no computador
+config_app.json
+series.json
+lembretes.json
+cinema.json
+backups/
+cache/

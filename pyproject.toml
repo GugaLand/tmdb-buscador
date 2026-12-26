@@ -1,0 +1,58 @@
+[project]
+name = "tmdb-buscador"
+version = "1.0.0"
+description = "TMDB - Buscador de Filmes"
+requires-python = ">=3.9"
+authors = [
+    { name = "TMDB Buscador" }
+]
+dependencies = [
+    "flet==1.0.5",
+    "requests",
+    "Pillow",
+]
+
+[tool.flet]
+org = "com.tmdb"
+product = "TMDB Buscador"
+company = "TMDB Buscador"
+copyright = "Copyright (C) 2026 by TMDB Buscador"
+
+[tool.flet.app]
+path = "."
+module = "main"
+# APK limpo: leva só a chave da API (.env), nenhum dado pessoal
+include = [".env"]
+exclude = [
+    "favoritos.json",
+    "dados_iniciais.json",
+    "*.exe",
+    "*.apk",
+    ".venv",
+    ".vscode",
+    "__pycache__",
+    "build",
+    "tests",
+    "docs",
+    "README.md",
+    # dados gerados ao usar o app no computador (no celular ficam na pasta do app)
+    "cache",
+    "backups",
+    "config_app.json",
+    "series.json",
+    "lembretes.json",
+    "cinema.json",
+    # chave de assinatura: fica só no PC (o nome tem que ser exato, padrões com * não funcionam aqui)
+    "assinatura-android.keystore",
+]
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+
+# Sempre assina com a mesma chave (guardada na pasta do projeto), para o APK novo instalar por cima do antigo
+# em qualquer PC. A senha (padrão "android") vai no comando: flet build apk --android-signing-key-store-password android
+[tool.flet.android.signing]
+# caminho relativo a build/flutter/android/app (é de lá que o Gradle procura): aponta para a raiz do projeto
+key_store = "../../../../assinatura-android.keystore"
+key_alias = "androiddebugkey"
+
